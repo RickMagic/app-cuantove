@@ -55,7 +55,9 @@ Bolívares · Dólar BCV · USDT (Binance P2P) · Dólar Paralelo · Euro BCV
 | **¿Qué me conviene más?** | Compara cara a cara **BCV Oficial** contra **USDT Binance P2P** y calcula al instante cuántos USDT gastas y cuánto ahorras. |
 | **Diseño iOS HIG (Claro y OLED)** | Tarjetas Bento con vidrio esmerilado, modo oscuro negro puro (`#000000`), modo claro (`#F2F2F7`) y pantalla completa real *edge-to-edge*. |
 | **Tendencia 7D / 30D** | Gráfica interactiva deslizable por día para **BCV**, **USDT** y **Paralelo**, con variación porcentual, mínimo y máximo. |
-| **Teclado propio y accesos rápidos** | Montos frecuentes al alcance del pulgar y teclado numérico `4×4` integrado que evita que salte el teclado de Android. |
+| **Widgets de vidrio en pantalla de inicio** | 4 widgets nativos de Android en acabado cristal translúcido: Mini Píldora (`2×1`), Tarjeta configurable (`2×2`), Barra 3 Tasas (`4×1`) y Comparador BCV vs USDT (`4×2`). |
+| **Carrito de mercado multi-moneda** | Suma productos mezclando `$`, `Bs` y `€` con `+16% IVA` opcional, barra de presupuesto en vivo y resumen listo para WhatsApp. |
+| **Teclado Fintech Moderno** | Orden rápido `1 · 2 · 3` arriba, flecha sutil para bajar el teclado y botón ancho dinámico **`Copiar`** con el monto convertido. |
 | **Notificaciones locales 24/7** | Avisa en cuanto cambie el **Dólar o Euro BCV** o salga una nueva versión — con control en Ajustes para activar, desactivar o silenciar sin backend ni Firebase. |
 | **Instantánea y Offline** | Guarda las últimas tasas e históricos en tu teléfono para abrir al instante incluso sin conexión a internet. |
 | **Cero anuncios, cero rastreo** | 100% código abierto, sin cuentas, sin publicidad y solo con permisos `INTERNET` y `POST_NOTIFICATIONS` (opcional). |
@@ -64,7 +66,7 @@ Bolívares · Dólar BCV · USDT (Binance P2P) · Dólar Paralelo · Euro BCV
 
 ## Cómo instalar en Android
 
-1. Entra a [**GitHub Releases**](https://github.com/RickMagic/app-cuantove/releases/latest) y descarga el archivo **`CuantoVE-v1.1.0-release.apk`**.
+1. Entra a [**GitHub Releases**](https://github.com/RickMagic/app-cuantove/releases/latest) y descarga el archivo **`CuantoVE-v1.2.0-release.apk`**.
 2. Ábrelo desde tus descargas en tu teléfono Android.
 3. Si es la primera vez que instalas una app fuera de Google Play, habilita *"Instalar apps desconocidas"* para tu navegador o gestor de archivos.
 4. La propia app te avisará discretamente cuando exista una nueva versión disponible.

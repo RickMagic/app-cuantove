@@ -70,3 +70,6 @@ export { UpdateSheet } from './ios/UpdateSheet';
 export type { UpdateSheetProps } from './ios/UpdateSheet';
 
 export { ChristmasBackdrop, SantaHatMark } from './ios/ChristmasOverlay';
+
+export { MarketCartSheet } from './ios/MarketCartSheet';
+export type { MarketCartSheetProps } from './ios/MarketCartSheet';

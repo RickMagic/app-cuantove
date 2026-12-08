@@ -34,6 +34,7 @@ export {
   requestNotificationPermission,
   sendTestNotification,
   syncNotificationPreferences,
+  syncWidgetRates,
 } from './notificationsService';
 export type {
   NotificationPermissionState,

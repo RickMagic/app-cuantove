@@ -23,3 +23,6 @@ export type {
   UseNotificationsOptions,
   UseNotificationsResult,
 } from './useNotifications';
+
+export { useMarketCart } from './useMarketCart';
+export type { CartCurrency, CartItem } from './useMarketCart';

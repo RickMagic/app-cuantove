@@ -34,6 +34,72 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- Pantalla de configuración para Widgets configurables (2x1 y 2x2) -->
+        <activity
+            android:name=".widgets.WidgetConfigActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Widget #1: Mini Píldora (2x1) -->
+        <receiver
+            android:name=".widgets.PillWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_pill_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.cuantove.app.widgets.ACTION_REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_pill" />
+        </receiver>
+
+        <!-- Widget #2: Tarjeta Individual (2x2) -->
+        <receiver
+            android:name=".widgets.SquareWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_square_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.cuantove.app.widgets.ACTION_REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_square" />
+        </receiver>
+
+        <!-- Widget #3: Barra Horizontal 3 Tasas (4x1) -->
+        <receiver
+            android:name=".widgets.StripWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_strip_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.cuantove.app.widgets.ACTION_REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_strip" />
+        </receiver>
+
+        <!-- Widget #4: Comparador BCV vs USDT (4x2) -->
+        <receiver
+            android:name=".widgets.DuoWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_duo_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.cuantove.app.widgets.ACTION_REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_duo" />
+        </receiver>
     </application>
 
     <!-- Permissions -->

@@ -4,4 +4,12 @@
     <string name="title_activity_main">CuantoVE</string>
     <string name="package_name">com.cuantove.app</string>
     <string name="custom_url_scheme">com.cuantove.app</string>
+    <string name="widget_pill_label">CuantoVE · Mini Píldora (2×1)</string>
+    <string name="widget_pill_desc">Precio compacto en vidrio para Dólar BCV, USDT, Euro o Paralelo</string>
+    <string name="widget_square_label">CuantoVE · Tarjeta Moneda (2×2)</string>
+    <string name="widget_square_desc">Tarjeta cuadrada de cristal para una moneda a elegir</string>
+    <string name="widget_strip_label">CuantoVE · Barra 3 Tasas (4×1)</string>
+    <string name="widget_strip_desc">BCV, USDT P2P y Euro BCV en una sola barra de cristal</string>
+    <string name="widget_duo_label">CuantoVE · BCV vs USDT (4×2)</string>
+    <string name="widget_duo_desc">Comparador cara a cara entre Dólar BCV y USDT P2P con brecha</string>
 </resources>

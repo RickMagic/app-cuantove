@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
+import com.cuantove.app.widgets.WidgetStore;
+import com.cuantove.app.widgets.WidgetUpdater;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -122,6 +124,19 @@ public class CuantoNotificationsPlugin extends Plugin {
 
         NotificationPrefs.scheduleOrCancelWork(ctx);
         call.resolve(buildStatusPayload(ctx));
+    }
+
+    @PluginMethod
+    public void syncWidgetRates(PluginCall call) {
+        Context ctx = getContext();
+        double bcv = call.getDouble("bcv", 0d);
+        double usdt = call.getDouble("usdt", 0d);
+        double paralelo = call.getDouble("paralelo", 0d);
+        double euro = call.getDouble("euro", 0d);
+
+        WidgetStore.saveRates(ctx, bcv, usdt, paralelo, euro);
+        WidgetUpdater.refreshAllWidgets(ctx);
+        call.resolve();
     }
 
     @PluginMethod

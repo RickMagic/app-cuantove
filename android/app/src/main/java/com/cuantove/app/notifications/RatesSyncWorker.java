@@ -5,6 +5,8 @@ import androidx.annotation.NonNull;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.cuantove.app.BuildConfig;
+import com.cuantove.app.widgets.WidgetStore;
+import com.cuantove.app.widgets.WidgetUpdater;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -76,6 +78,10 @@ public class RatesSyncWorker extends Worker {
             latestUsd > 0d ? latestUsd : prevUsd,
             latestEur > 0d ? latestEur : prevEur
         );
+
+        // Mantener sincronizados los widgets de la pantalla de inicio
+        WidgetStore.saveRates(context, latestUsd, 0d, 0d, latestEur);
+        WidgetUpdater.refreshAllWidgets(context);
 
         if (usdChanged || eurChanged) {
             NotificationHelper.showRateChangeNotification(

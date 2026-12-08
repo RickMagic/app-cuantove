@@ -30,6 +30,12 @@ interface CuantoNotificationsNativePlugin {
   getStatus(): Promise<NotificationStatus>;
   requestPermission(): Promise<{ permission: NotificationPermissionState }>;
   syncPreferences(payload: SyncPreferencesPayload): Promise<NotificationStatus>;
+  syncWidgetRates(payload: {
+    bcv?: number;
+    usdt?: number;
+    paralelo?: number;
+    euro?: number;
+  }): Promise<void>;
   sendTestNotification(payload?: { muted?: boolean }): Promise<{ sent: boolean }>;
   openSystemSettings(): Promise<void>;
   consumePendingAction(): Promise<{ action: NotificationTapAction | null }>;
@@ -172,6 +178,20 @@ export async function openAndroidNotificationSettings(): Promise<void> {
     await CuantoNotifications.openSystemSettings();
   } catch {
     // Ignorar
+  }
+}
+
+export async function syncWidgetRates(payload: {
+  bcv?: number;
+  usdt?: number;
+  paralelo?: number;
+  euro?: number;
+}): Promise<void> {
+  if (!isNativeNotificationsSupported()) return;
+  try {
+    await CuantoNotifications.syncWidgetRates(payload);
+  } catch {
+    // Ignorar errores de sincronización de widgets
   }
 }
 

@@ -8,6 +8,7 @@ import {
   Keyboard,
   Landmark,
   RefreshCw,
+  ShoppingCart,
   SlidersHorizontal,
   TrendingUp,
   WifiOff,
@@ -20,6 +21,7 @@ import {
   GroupedList,
   GroupedListRow,
   IosButton,
+  MarketCartSheet,
   NumericKeypad,
   QuickPresetStrip,
   RateRowSkeleton,
@@ -38,6 +40,7 @@ import type { ComparatorCopyId, SegmentOption } from './components';
 import {
   useAppUpdate,
   useConverter,
+  useMarketCart,
   useNotifications,
   useRateHistory,
   useRates,
@@ -45,6 +48,7 @@ import {
   useTheme,
 } from './hooks';
 import type { ConversionDirection } from './hooks';
+import { syncWidgetRates } from './services';
 import type { NotificationTapAction } from './services';
 import type {
   DisplayRateKey,
@@ -170,8 +174,10 @@ export function App() {
   const [ratesSheetOpen, setRatesSheetOpen] = useState(false);
   const [settingsSheetOpen, setSettingsSheetOpen] = useState(false);
   const [updateSheetOpen, setUpdateSheetOpen] = useState(false);
+  const [cartSheetOpen, setCartSheetOpen] = useState(false);
   const [keypadOpen, setKeypadOpen] = useState(false);
   const isWideLayout = useIsWideLayout();
+  const marketCart = useMarketCart();
 
   const {
     availableUpdate,
@@ -216,12 +222,27 @@ export function App() {
     onNotificationTap: handleNotificationTap,
   });
 
+  // Sincronizar tasas frescas con los 4 Widgets de la pantalla de inicio en Android
+  useEffect(() => {
+    const bcv = rates.bcv?.vesPerUnit;
+    const usdt = rates.usdt?.vesPerUnit;
+    const paralelo = rates.paralelo?.vesPerUnit;
+    const euro = rates.euro?.vesPerUnit;
+    if (!bcv && !usdt && !paralelo && !euro) return;
+    void syncWidgetRates({ bcv, usdt, paralelo, euro });
+  }, [
+    rates.bcv?.vesPerUnit,
+    rates.usdt?.vesPerUnit,
+    rates.paralelo?.vesPerUnit,
+    rates.euro?.vesPerUnit,
+  ]);
+
   // Cerrar el teclado de la app si se abre un Bottom Sheet
   useEffect(() => {
-    if (ratesSheetOpen || settingsSheetOpen || updateSheetOpen) {
+    if (ratesSheetOpen || settingsSheetOpen || updateSheetOpen || cartSheetOpen) {
       setKeypadOpen(false);
     }
-  }, [ratesSheetOpen, settingsSheetOpen, updateSheetOpen]);
+  }, [ratesSheetOpen, settingsSheetOpen, updateSheetOpen, cartSheetOpen]);
 
   // En PC, Enter cierra el teclado desplegable
   useEffect(() => {
@@ -235,7 +256,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onEnter);
   }, [keypadOpen]);
 
-  const anySheetOpen = ratesSheetOpen || settingsSheetOpen || updateSheetOpen;
+  const anySheetOpen =
+    ratesSheetOpen || settingsSheetOpen || updateSheetOpen || cartSheetOpen;
 
   const converter = useConverter({
     rates,
@@ -1063,11 +1085,25 @@ export function App() {
       </>
     );
 
+  const onOpenCartSheet = useCallback(() => {
+    hapticTap(settings.hapticsEnabled);
+    setCartSheetOpen(true);
+  }, [settings.hapticsEnabled]);
+
+  const onCopiedCartList = useCallback(
+    (message: string) => {
+      hapticSuccess(settings.hapticsEnabled);
+      showToast(message);
+    },
+    [settings.hapticsEnabled, showToast],
+  );
+
   const keypadNode = (
     <NumericKeypad
       locale={settings.locale}
       swapCount={swapCount}
       swapLabel={swapPairLabel}
+      primaryCopyLabel={primaryRow?.formattedOutput}
       justCopiedPrimary={justCopiedPrimary}
       canCopyPrimary={primaryRow !== null && numericAmount > 0}
       expanded={isWideLayout}
@@ -1095,6 +1131,29 @@ export function App() {
           <span>CuantoVE</span>
         </h1>
         <div className="flex items-center gap-1.5">
+          <IosButton
+            variant="glass"
+            size="icon"
+            onClick={onOpenCartSheet}
+            aria-label={
+              marketCart.activeCount > 0
+                ? `Abrir carrito de mercado (${marketCart.activeCount} productos)`
+                : 'Abrir carrito de mercado'
+            }
+            title="Carrito de mercado"
+            className="relative"
+          >
+            <ShoppingCart className="h-[17px] w-[17px]" strokeWidth={2} />
+            {marketCart.activeCount > 0 ? (
+              <span
+                aria-hidden="true"
+                className="absolute -top-1 -right-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-[10px] leading-none font-bold text-white tabular-nums"
+                style={{ backgroundColor: 'var(--ios-cta-bg)' }}
+              >
+                {marketCart.activeCount > 99 ? '99+' : marketCart.activeCount}
+              </span>
+            ) : null}
+          </IosButton>
           <IosButton
             variant="glass"
             size="icon"
@@ -1206,6 +1265,7 @@ export function App() {
                 locale={settings.locale}
                 swapCount={swapCount}
                 swapLabel={swapPairLabel}
+                primaryCopyLabel={primaryRow?.formattedOutput}
                 justCopiedPrimary={justCopiedPrimary}
                 canCopyPrimary={primaryRow !== null && numericAmount > 0}
                 expanded={false}
@@ -1273,6 +1333,46 @@ export function App() {
         onOpenNotificationSettings={onOpenNotificationSettings}
         onCheckUpdates={onCheckUpdatesManual}
         onOpenUpdateSheet={onOpenUpdateSheet}
+      />
+
+      <MarketCartSheet
+        open={cartSheetOpen}
+        onOpenChange={setCartSheetOpen}
+        items={marketCart.items}
+        budgetUsd={marketCart.budgetUsd}
+        activeCount={marketCart.activeCount}
+        rates={rates}
+        locale={settings.locale}
+        onAddItem={(input) => {
+          hapticSuccess(settings.hapticsEnabled);
+          marketCart.addItem(input);
+        }}
+        onToggleItem={(id) => {
+          hapticSelection(settings.hapticsEnabled);
+          marketCart.toggleItem(id);
+        }}
+        onIncrementQty={(id) => {
+          hapticTap(settings.hapticsEnabled);
+          marketCart.incrementQty(id);
+        }}
+        onDecrementQty={(id) => {
+          hapticTap(settings.hapticsEnabled);
+          marketCart.decrementQty(id);
+        }}
+        onRemoveItem={(id) => {
+          hapticMedium(settings.hapticsEnabled);
+          marketCart.removeItem(id);
+        }}
+        onClearCart={() => {
+          hapticMedium(settings.hapticsEnabled);
+          marketCart.clearCart();
+          showToast('Carrito vaciado');
+        }}
+        onSetBudgetUsd={(val) => {
+          hapticSelection(settings.hapticsEnabled);
+          marketCart.setBudgetUsd(val);
+        }}
+        onCopiedList={onCopiedCartList}
       />
 
       <UpdateSheet
