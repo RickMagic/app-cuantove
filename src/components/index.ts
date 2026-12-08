@@ -73,3 +73,6 @@ export { ChristmasBackdrop, SantaHatMark } from './ios/ChristmasOverlay';
 
 export { MarketCartSheet } from './ios/MarketCartSheet';
 export type { MarketCartSheetProps } from './ios/MarketCartSheet';
+
+export { LaunchSplash } from './ios/LaunchSplash';
+export type { LaunchSplashProps } from './ios/LaunchSplash';

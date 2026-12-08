@@ -21,6 +21,7 @@ import {
   GroupedList,
   GroupedListRow,
   IosButton,
+  LaunchSplash,
   MarketCartSheet,
   NumericKeypad,
   QuickPresetStrip,
@@ -176,6 +177,8 @@ export function App() {
   const [updateSheetOpen, setUpdateSheetOpen] = useState(false);
   const [cartSheetOpen, setCartSheetOpen] = useState(false);
   const [keypadOpen, setKeypadOpen] = useState(false);
+  const [launchSplashMounted, setLaunchSplashMounted] = useState(true);
+  const [launchAppRevealed, setLaunchAppRevealed] = useState(false);
   const isWideLayout = useIsWideLayout();
   const marketCart = useMarketCart();
 
@@ -1119,8 +1122,34 @@ export function App() {
     />
   );
 
+  const handleLaunchReveal = useCallback(() => {
+    setLaunchAppRevealed(true);
+  }, []);
+
+  const handleLaunchFinish = useCallback(() => {
+    setLaunchSplashMounted(false);
+  }, []);
+
   return (
-    <main className="safe-shell relative mx-auto flex h-full w-full flex-col gap-2.5 2xl:max-w-[1280px]">
+    <>
+      {launchSplashMounted ? (
+        <LaunchSplash
+          onRevealApp={handleLaunchReveal}
+          onFinish={handleLaunchFinish}
+        />
+      ) : null}
+      <main
+        className={[
+          'safe-shell relative mx-auto flex h-full w-full flex-col gap-2.5 2xl:max-w-[1280px]',
+          launchSplashMounted
+            ? launchAppRevealed
+              ? 'launch-shell-visible'
+              : 'launch-shell-hidden'
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
       {settings.christmasMode ? <ChristmasBackdrop /> : null}
       <CopyToast message={toastMessage} />
 
@@ -1382,6 +1411,7 @@ export function App() {
         onDownload={onDownloadUpdate}
         onLater={onLaterUpdate}
       />
-    </main>
+      </main>
+    </>
   );
 }

@@ -341,6 +341,155 @@ a,
   animation-delay: var(--twinkle-del, 0s);
 }
 
+/* Transición de entrada premium — Respiración de Cristal (0.5× slow-motion GPU) */
+@keyframes launchHaloBreathe {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  42% {
+    opacity: 0.95;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes launchIconBreathe {
+  0% {
+    opacity: 0.94;
+    transform: scale(0.92);
+    filter: blur(0px);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: blur(0px);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+    filter: blur(8px);
+  }
+}
+
+@keyframes launchArrowTop {
+  0% {
+    transform: translate3d(-8px, 0, 0);
+    opacity: 0.35;
+  }
+  44% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(3px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes launchArrowBottom {
+  0% {
+    transform: translate3d(8px, 0, 0);
+    opacity: 0.35;
+  }
+  44% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-3px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes launchWordmark {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    filter: blur(6px);
+  }
+  48% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+  74% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    filter: blur(4px);
+  }
+}
+
+@keyframes launchOverlayFade {
+  0%,
+  66% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.launch-overlay {
+  animation: launchOverlayFade 2650ms var(--ease-ios-out) forwards;
+  will-change: opacity;
+}
+
+.launch-halo {
+  animation: launchHaloBreathe 2650ms var(--ease-ios-out) forwards;
+  will-change: transform, opacity;
+}
+
+.launch-icon {
+  animation: launchIconBreathe 2600ms var(--ease-ios-out) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.launch-arrow-top {
+  animation: launchArrowTop 2450ms var(--ease-ios-out) forwards;
+  will-change: transform, opacity;
+}
+
+.launch-arrow-bottom {
+  animation: launchArrowBottom 2450ms var(--ease-ios-out) forwards;
+  will-change: transform, opacity;
+}
+
+.launch-wordmark {
+  animation: launchWordmark 2520ms var(--ease-ios-out) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.launch-shell-hidden {
+  opacity: 0;
+  transform: scale(0.972);
+  transform-origin: center 36%;
+  will-change: transform, opacity;
+}
+
+.launch-shell-visible {
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center 36%;
+  transition:
+    transform 920ms var(--ease-ios-out),
+    opacity 780ms var(--ease-ios-out);
+}
+
 /* Accessibility: Reduced Transparency, High Contrast, Reduced Motion */
 @media (prefers-reduced-transparency: reduce) {
   .ios-glass,
@@ -388,5 +537,24 @@ a,
   }
   .christmas-flake {
     display: none;
+  }
+  .launch-overlay {
+    animation: launchOverlayFade 240ms ease forwards;
+  }
+  .launch-halo,
+  .launch-icon,
+  .launch-arrow-top,
+  .launch-arrow-bottom,
+  .launch-wordmark {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .launch-shell-hidden,
+  .launch-shell-visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 200ms ease;
   }
 }
